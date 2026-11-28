@@ -26,7 +26,7 @@ jobs:
       - name: Run Playwright tests
         env:
           BASE_URL: https://demo.playwright.dev/todomvc/
-        run: npm test
+        run: npm test -- --fail-on-flaky-tests
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:
